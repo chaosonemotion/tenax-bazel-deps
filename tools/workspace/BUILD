@@ -13,10 +13,8 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+#
+# Modified by Tenax Motion, 2026: removed the autoconf helper with the
+# packages that used it.
 
 package(default_visibility = ["//visibility:public"])
-
-py_binary(
-    name = "autoconf_config_gen",
-    srcs = ["autoconf_config_gen.py"],
-)

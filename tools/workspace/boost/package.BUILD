@@ -13,6 +13,9 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+#
+# Modified by Tenax Motion, 2026: removed boost.python, which needed the
+# removed python package.
 
 package(default_visibility = ["//visibility:public"])
 
@@ -115,46 +118,6 @@ cc_library(
 )
 
 cc_library(
-    name = "python",
-    srcs = ["libs/python/src/" + x for x in [
-        "converter/arg_to_python_base.cpp",
-        "converter/builtin_converters.cpp",
-        "converter/from_python.cpp",
-        "converter/registry.cpp",
-        "converter/type_id.cpp",
-        "dict.cpp",
-        "errors.cpp",
-        "exec.cpp",
-        "import.cpp",
-        "list.cpp",
-        "long.cpp",
-        "module.cpp",
-        # "numpy/dtype.cpp",
-        # "numpy/matrix.cpp",
-        # "numpy/ndarray.cpp",
-        # "numpy/numpy.cpp",
-        # "numpy/scalars.cpp",
-        # "numpy/ufunc.cpp",
-        "object/class.cpp",
-        "object/enum.cpp",
-        "object/function.cpp",
-        "object/function_doc_signature.cpp",
-        "object/inheritance.cpp",
-        "object/iterator.cpp",
-        "object/life_support.cpp",
-        "object/pickle_support.cpp",
-        "object/stl_iterator.cpp",
-        "object_operators.cpp",
-        "object_protocol.cpp",
-        "slice.cpp",
-        "str.cpp",
-        "tuple.cpp",
-        "wrapper.cpp",
-    ]],
-    deps = [":boost", "@python//:headers"],
-)
-
-cc_library(
     name = "chrono",
     srcs = ["libs/chrono/src/" + x for x in [
         "chrono.cpp",
@@ -249,7 +212,6 @@ cc_library(
         ":program_options",
         ":system",
         ":test",
-        ":python",
         ":chrono",
         ":timer",
         ":thread",
