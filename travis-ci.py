@@ -14,8 +14,6 @@ ALWAYS = """
 
 
 CMDS = [
-    "./tools/bazel build @ffmpeg//...",
-    "./tools/bazel build @opencv//...",
     "./tools/bazel build //:everything",
 ]
 

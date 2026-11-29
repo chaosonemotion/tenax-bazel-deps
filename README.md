@@ -1,15 +1,15 @@
 # Open-source bazel build file collection #
 
 This contains a set of open source packages configured to build within
-the bazel (https://bazel.build) build system.  Packages include:
+the bazel (https://bazel.build) build system.  Tenax Motion's copy keeps
+only the packages its firmware build uses:
 
- * opencv
- * ffmpeg (and many codecs)
- * gstreamer (and many of its plugins, including X output)
- * eigen
  * boost
- * python
  * fmt
+ * snappy
+
+The upstream collection (opencv, ffmpeg, gstreamer, eigen, python, X11
+and others) was removed, so there is less third party code to audit.
 
 Currently supported platforms are x86_64 and armv7.
 
